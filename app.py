@@ -224,7 +224,7 @@ def server(input, output, session):
             range_x=[d["hcons_GDP"].min()*0.85, d["hcons_GDP"].max()*1.15],
             range_y=[d["rGDP_pc_USD"].min()*0.85, d["rGDP_pc_USD"].max()*1.15],
             labels={"hcons_GDP": "Private Consumption (% of GDP)", "rGDP_pc_USD": "Real GDP per Capita (USD)"},
-            template="flatly"
+            template="plotly_white"
         )
         return fig
 
@@ -245,7 +245,7 @@ def server(input, output, session):
         fig.add_trace(go.Scatter(x=sub_p["year"], y=sub_p["hcons_GDP"], fill='tozeroy', name="Private Share (% GDP)"), row=1, col=2)
         fig.add_trace(go.Scatter(x=sub_p["year"], y=sub_p["gcons_GDP"], fill='tonexty', name="Gov Share (% GDP)"), row=1, col=2)
         
-        fig.update_layout(template="flatly", height=450)
+        fig.update_layout(template="plotly_white", height=450)
         return fig
 
     # --- TAB 2 PLOTTING ENGINE ---
@@ -265,7 +265,7 @@ def server(input, output, session):
             d, x="govdef_GDP", y="CA_GDP", color="Risk_Profile", hover_name="countryname", text="year",
             color_discrete_map={"CRITICAL: Sovereign Risk Boundary Crossed": "#dc3545", "Standard Horizon Profile": "#2c3e50"},
             labels={"govdef_GDP": "Fiscal Deficit (% of GDP)", "CA_GDP": "Current Account Balance (% of GDP)"},
-            template="flatly"
+            template="plotly_white"
         )
         fig.add_hline(y=0, line_dash="dash", line_color="#7f8c8d")
         fig.add_vline(x=0, line_dash="dash", line_color="#7f8c8d")
@@ -285,7 +285,7 @@ def server(input, output, session):
         fig.add_trace(go.Scatter(x=sub["year"], y=sub["govdebt_GDP"], name="Total Debt Structure Overlay", yaxis="y2", mode="lines+markers", line=dict(color="#2c3e50", width=3)))
         
         fig.update_layout(
-            barmode='group', template="flatly", title=f"Profile Allocation: {primary}",
+            barmode='group', template="plotly_white", title=f"Profile Allocation: {primary}",
             yaxis=dict(title="Fiscal Flows (% of GDP)"),
             yaxis2=dict(title="Aggregate Debt-to-GDP (%)", overlaying="y", side="right"),
             height=450
@@ -315,7 +315,7 @@ def server(input, output, session):
             fig.add_trace(go.Scatter(x=asean_all.index, y=asean_all.values, name="ASEAN Spread Benchmark", line=dict(dash="dot", color="#95a5a6")))
             
         fig.update_layout(
-            template="flatly", title=f"Transmission Vectors: {primary}",
+            template="plotly_white", title=f"Transmission Vectors: {primary}",
             yaxis=dict(title="Yield Premium Spread"),
             yaxis2=dict(title="FX Volatility Delta % Change", overlaying="y", side="right")
         )
@@ -342,7 +342,7 @@ def server(input, output, session):
         fig.add_trace(go.Scatter(x=sub_w["year"], y=sub_w["USDfx"], name="Nominal Spot Exchange Rate", yaxis="y2", line=dict(color="#f39c12")))
         
         fig.update_layout(
-            template="flatly", title=f"Valuation Tracking Map: {primary}",
+            template="plotly_white", title=f"Valuation Tracking Map: {primary}",
             yaxis=dict(title="Indexed REER Valuation Engine"),
             yaxis2=dict(title="Spot Framework Exchange Line", overlaying="y", side="right")
         )
@@ -375,7 +375,7 @@ def server(input, output, session):
         fig.add_trace(go.Scatter(x=sub_w["year"], y=sub_w["CPI_idx"], name="Core Consumer Pricing (CPI)", line=dict(color="#34495e")))
         fig.add_trace(go.Scatter(x=sub_w["year"], y=sub_w["rGDP_pc_USD_idx"], name="Real Cap Convergent Velocity", line=dict(color="#18bc9c")))
         
-        fig.update_layout(template="flatly", yaxis_title="Structural Index Performance Base ($2015=100$)")
+        fig.update_layout(template="plotly_white", yaxis_title="Structural Index Performance Base ($2015=100$)")
         return fig
 
     @render.ui
@@ -395,7 +395,7 @@ def server(input, output, session):
             fig.add_trace(go.Scatter(x=node_labels, y=curve_points, mode="lines+markers", name=str(row["countryname"])))
             
         fig.update_layout(
-            template="flatly", 
+            template="plotly_white", 
             title=f"Sovereign Term Structure Cross-Section Framework Matrix ({latest_timeline_yr})",
             yaxis_title="Interest Architecture Yield %"
         )
