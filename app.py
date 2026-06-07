@@ -34,33 +34,6 @@ if not default_countries:
 # 2. USER INTERFACE (UI) STRUCTURAL DESIGN
 # ==========================================
 app_ui = ui.page_navbar(
-    # Dynamic modern theme applied globally
-    theme=shinyswatch.theme.flatly,
-    title="ASEAN Macroeconomic Analytics Radar",
-    
-    # GLOBAL CONTROLS (Top Banner Framework)
-    header=ui.card(
-        ui.layout_columns(
-            ui.input_selectize(
-                "global_countries", 
-                "Global Country Horizon Scope:", 
-                choices=country_list, 
-                selected=default_countries, 
-                multiple=True
-            ),
-            ui.input_slider(
-                "global_years", 
-                "Global Chronological Framework Timeline:", 
-                min=1970, 
-                max=int(df["year"].max()), 
-                value=[1995, int(df["year"].max())], 
-                sep="", 
-                animate=True
-            ),
-            col_widths=[5, 7]
-        ),
-        style="margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; background: #f8fafc; padding: 12px;"
-    ),
 
     # TAB 1: MARKET OPPORTUNITY RADAR
     ui.nav_panel(
@@ -193,7 +166,35 @@ app_ui = ui.page_navbar(
                 col_widths=[12, 12]
             )
         )
-    )
+    ),
+        # Dynamic modern theme applied globally
+    theme=shinyswatch.theme.flatly,
+    title="ASEAN Macroeconomic Analytics Radar",
+    
+    # GLOBAL CONTROLS (Top Banner Framework)
+    header=ui.card(
+        ui.layout_columns(
+            ui.input_selectize(
+                "global_countries", 
+                "Global Country Horizon Scope:", 
+                choices=country_list, 
+                selected=default_countries, 
+                multiple=True
+            ),
+            ui.input_slider(
+                "global_years", 
+                "Global Chronological Framework Timeline:", 
+                min=1970, 
+                max=int(df["year"].max()), 
+                value=[1995, int(df["year"].max())], 
+                sep="", 
+                animate=True
+            ),
+            col_widths=[5, 7]
+        ),
+        style="margin-bottom: 25px; border-bottom: 2px solid #e2e8f0; background: #f8fafc; padding: 12px;"
+    ),
+
 )
 
 # ==========================================
